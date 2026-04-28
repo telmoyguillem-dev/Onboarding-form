@@ -1,0 +1,706 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Onboarding — Navigy</title>
+  <link rel="icon" type="image/png" href="brand/logos/icono%20(sin%20fondo)%202.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:    #1769C2;
+      --blue-lt: #4A8FD9;
+      --blue-dk: #0F4F96;
+      --blue-sub:#E8F1FB;
+      --ink:     #0D0F14;
+      --slate:   #3D4555;
+      --muted:   #7C869A;
+      --line:    #E2E6EF;
+      --surface: #F5F6F9;
+      --white:   #FFFFFF;
+      --green:   #1DAA72;
+      --amber:   #F59E0B;
+      --amber-lt:#FEF3C7;
+      --font-display: 'Plus Jakarta Sans', 'DM Sans', sans-serif;
+      --font-body:    'Inter', 'DM Sans', system-ui, sans-serif;
+    }
+
+    body { font-family: var(--font-body); background: var(--surface); color: var(--ink); min-height: 100vh; padding: 0 0 80px; }
+
+    /* HEADER */
+    .header { background: var(--white); border-bottom: 1px solid var(--line); padding: 18px 24px; display: flex; align-items: center; gap: 12px; }
+    .header-logo img { height: 22px; width: auto; display: block; }
+    .header-sep { width: 1px; height: 18px; background: var(--line); flex-shrink: 0; }
+    .header-title { font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: .01em; }
+
+    /* HERO */
+    .hero { background: var(--blue); padding: 52px 24px 48px; text-align: center; }
+    .hero-icon { width: 48px; height: 48px; margin: 0 auto 20px; opacity: .9; }
+    .hero-icon img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); }
+    .hero h1 { font-family: var(--font-display); font-size: clamp(24px, 4vw, 36px); font-weight: 700; color: var(--white); margin-bottom: 12px; letter-spacing: -.025em; line-height: 1.1; }
+    .hero p { font-size: 15px; color: rgba(255,255,255,.78); max-width: 500px; margin: 0 auto; line-height: 1.65; }
+    .hero-time { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); padding: 6px 14px; border-radius: 999px; font-size: 13px; color: rgba(255,255,255,.85); }
+
+    /* FORM WRAPPER */
+    .form-wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+
+    /* SECTION */
+    .section { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 28px 28px 24px; margin-top: 20px; }
+    .section-label { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
+    .section-label span { display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; background: var(--blue-sub); border-radius: 50%; font-size: 11px; font-weight: 700; color: var(--blue); }
+    .section-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .section-desc { font-size: 13px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+
+    /* FIELD */
+    .field { margin-bottom: 20px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 13px; font-weight: 600; color: var(--slate); margin-bottom: 6px; }
+    .field .hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; line-height: 1.5; }
+    .field input[type="text"],
+    .field input[type="email"],
+    .field input[type="tel"],
+    .field input[type="number"],
+    .field select,
+    .field textarea {
+      width: 100%; font-family: var(--font-body); font-size: 14px; color: var(--ink);
+      background: var(--white); border: 1px solid var(--line); border-radius: 8px;
+      padding: 10px 14px; outline: none; transition: border-color .15s; -webkit-appearance: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px var(--blue-sub); }
+    .field textarea { resize: vertical; min-height: 90px; line-height: 1.5; }
+
+    /* FIELD ROW */
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+    .field-row .field { margin-bottom: 0; }
+    .field-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+    .field-row-3 .field { margin-bottom: 0; }
+    @media(max-width: 520px){ .field-row, .field-row-3 { grid-template-columns: 1fr; } }
+
+    /* CHECKS & RADIOS */
+    .checks { display: flex; flex-direction: column; gap: 10px; }
+    .check-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .check-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; flex-shrink: 0; }
+    .check-item span { font-size: 14px; color: var(--slate); }
+    .radios { display: flex; flex-direction: column; gap: 8px; }
+    .radio-item { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .radio-item input[type="radio"] { width: 16px; height: 16px; accent-color: var(--blue); cursor: pointer; flex-shrink: 0; }
+    .radio-item span { font-size: 14px; color: var(--slate); }
+
+    /* REVEAL */
+    .reveal { display: none; margin-top: 10px; }
+    .reveal.active { display: block; }
+
+    /* SERVICE CARDS */
+    .service-selection { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+    @media(max-width: 480px){ .service-selection { grid-template-columns: 1fr; } }
+    .svc-check { position: relative; }
+    .svc-check input[type="checkbox"] { position: absolute; opacity: 0; pointer-events: none; }
+    .svc-check label {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 8px;
+      cursor: pointer; font-size: 13px; font-weight: 500; color: var(--slate);
+      transition: all .15s; user-select: none;
+    }
+    .svc-check label::before {
+      content: ''; width: 16px; height: 16px; border-radius: 4px;
+      border: 1.5px solid var(--line); flex-shrink: 0; transition: all .15s;
+      background: var(--white);
+    }
+    .svc-check input:checked + label { border-color: var(--blue); background: var(--blue-sub); color: var(--blue); }
+    .svc-check input:checked + label::before { background: var(--blue); border-color: var(--blue); background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l3 3 5-6' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-size: 10px 8px; background-repeat: no-repeat; background-position: center; }
+
+    /* SERVICE DETAIL CARDS */
+    .svc-detail { display: none; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 14px; }
+    .svc-detail.active { display: block; }
+    .svc-detail-title { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--blue); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+    .svc-detail-title::before { content: ''; display: inline-block; width: 6px; height: 6px; background: var(--blue); border-radius: 50%; }
+    .svc-detail .field-row { margin-bottom: 14px; }
+    .svc-detail .field { margin-bottom: 14px; }
+    .svc-detail .field:last-child { margin-bottom: 0; }
+
+    /* INFO BOX */
+    .info-box { background: var(--amber-lt); border: 1px solid var(--amber); border-radius: 8px; padding: 14px 16px; margin-bottom: 20px; font-size: 13px; color: #92400E; line-height: 1.55; }
+    .info-box strong { display: block; margin-bottom: 4px; font-weight: 600; }
+
+    /* DIVIDER */
+    .divider { border: none; border-top: 1px solid var(--line); margin: 20px 0; }
+
+    /* SUBMIT */
+    .submit-wrap { margin-top: 28px; text-align: center; }
+    .btn-submit { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--white); background: var(--blue); border: none; border-radius: 8px; padding: 14px 40px; cursor: pointer; transition: background .15s, transform .1s; width: 100%; max-width: 320px; }
+    .btn-submit:hover { background: var(--blue-dk); }
+    .btn-submit:active { transform: scale(.98); }
+    .submit-note { margin-top: 10px; font-size: 12px; color: var(--muted); }
+
+    /* SUCCESS */
+    .success-msg { display: none; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 48px 28px; text-align: center; margin-top: 20px; }
+    .success-msg .icon { width: 56px; height: 56px; background: var(--blue-sub); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; }
+    .success-msg h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .success-msg p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* FOOTER */
+    .footer { text-align: center; margin-top: 40px; font-size: 12px; color: var(--muted); }
+    .footer strong { color: var(--blue); }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">
+    <img src="brand/logos/negro%20sin%20fondo%202.png" alt="Navigy">
+  </div>
+  <div class="header-sep"></div>
+  <div class="header-title">Formulario de inicio</div>
+</div>
+
+<div class="hero">
+  <div class="hero-icon">
+    <img src="brand/logos/icono%20(sin%20fondo)%202.png" alt="">
+  </div>
+  <h1>Cuéntanos sobre tu clínica</h1>
+  <p>Toda la información que nos des aquí la usamos directamente para diseñar las campañas que mejor encajen con tu negocio, tu paciente ideal y tu momento del año.</p>
+  <div class="hero-time">⏱ Menos de 15 minutos</div>
+</div>
+
+<div class="form-wrap">
+
+  <!-- IMPORTANTE: reemplaza TU_ID_FORMSPREE por el ID de tu formulario en formspree.io -->
+  <form id="onboarding-form" action="https://formspree.io/f/xgorgaab" method="POST">
+
+    <!-- 0 — CONTACTO -->
+    <div class="section">
+      <div class="section-label"><span>0</span> Datos de contacto</div>
+      <div class="section-title">¿Quién eres?</div>
+      <div class="section-desc">Para saber con quién hablamos y cómo contactarte.</div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Nombre *</label>
+          <input type="text" name="nombre" required placeholder="Tu nombre">
+        </div>
+        <div class="field">
+          <label>Clínica *</label>
+          <input type="text" name="clinica" required placeholder="Nombre de la clínica">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Email *</label>
+          <input type="email" name="email" required placeholder="tu@email.com">
+        </div>
+        <div class="field">
+          <label>Teléfono *</label>
+          <input type="tel" name="telefono" required placeholder="600 000 000">
+        </div>
+      </div>
+      <div class="field">
+        <label>Dirección y zona de la clínica *</label>
+        <div class="hint">Ciudad, barrio o zona donde operáis. Importante para definir la segmentación geográfica de los anuncios.</div>
+        <input type="text" name="ubicacion" required placeholder="Ej: Valencia — barrio del Cabanyal, zona Marítimo">
+      </div>
+    </div>
+
+    <!-- 1 — SERVICIOS -->
+    <div class="section">
+      <div class="section-label"><span>1</span> Vuestros servicios</div>
+      <div class="section-title">¿Qué vamos a promocionar?</div>
+      <div class="section-desc">Selecciona los servicios que quieres anunciar. Para cada uno te pediremos información de precio y capacidad, que necesitamos para saber qué es más rentable priorizar en cada momento.</div>
+
+      <div class="info-box">
+        <strong>Una nota importante antes de elegir</strong>
+        Elige los servicios que más os interese captar, pero piensa también en cuáles son los más rentables para la clínica (no siempre son los más caros) y si hay tratamientos que funcionan mejor en ciertas épocas del año. Te pediremos esa info justo después. Si no tenéis datos exactos, una estimación aproximada es suficiente.
+      </div>
+
+      <div class="field">
+        <label>Selecciona los servicios que quieres anunciar *</label>
+        <div class="service-selection" id="svc-selection">
+          <div class="svc-check">
+            <input type="checkbox" id="svc-invisalign" name="svc[]" value="invisalign" onchange="toggleService('invisalign')">
+            <label for="svc-invisalign">Invisalign / ortodoncia invisible</label>
+          </div>
+          <div class="svc-check">
+            <input type="checkbox" id="svc-ortodoncia" name="svc[]" value="ortodoncia_brackets" onchange="toggleService('ortodoncia_brackets')">
+            <label for="svc-ortodoncia">Ortodoncia con brackets</label>
+          </div>
+          <div class="svc-check">
+            <input type="checkbox" id="svc-implantes" name="svc[]" value="implantes" onchange="toggleService('implantes')">
+            <label for="svc-implantes">Implantes dentales</label>
+          </div>
+          <div class="svc-check">
+            <input type="checkbox" id="svc-blanqueamiento" name="svc[]" value="blanqueamiento" onchange="toggleService('blanqueamiento')">
+            <label for="svc-blanqueamiento">Blanqueamiento dental</label>
+          </div>
+          <div class="svc-check">
+            <input type="checkbox" id="svc-estetica" name="svc[]" value="estetica" onchange="toggleService('estetica')">
+            <label for="svc-estetica">Estética dental (carillas, composite)</label>
+          </div>
+          <div class="svc-check">
+            <input type="checkbox" id="svc-protesis" name="svc[]" value="protesis" onchange="toggleService('protesis')">
+            <label for="svc-protesis">Prótesis dental</label>
+          </div>
+          <div class="svc-check">
+            <input type="checkbox" id="svc-periodoncia" name="svc[]" value="periodoncia" onchange="toggleService('periodoncia')">
+            <label for="svc-periodoncia">Periodoncia / encías</label>
+          </div>
+          <div class="svc-check">
+            <input type="checkbox" id="svc-ninos" name="svc[]" value="odontopediatria" onchange="toggleService('odontopediatria')">
+            <label for="svc-ninos">Odontopediatría (niños)</label>
+          </div>
+          <div class="svc-check">
+            <input type="checkbox" id="svc-otro" name="svc[]" value="otro" onchange="toggleService('otro')">
+            <label for="svc-otro">Otro servicio</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Detalles por servicio (aparecen al seleccionar) -->
+      <div id="svc-details">
+
+        <div class="svc-detail" id="detail-invisalign">
+          <div class="svc-detail-title">Invisalign / Ortodoncia invisible</div>
+          <div class="field-row">
+            <div class="field"><label>Precio mínimo (€)</label><input type="number" name="invisalign_precio_min" placeholder="Ej: 2500"></div>
+            <div class="field"><label>Precio máximo (€)</label><input type="number" name="invisalign_precio_max" placeholder="Ej: 5000"></div>
+          </div>
+          <div class="field"><label>Pacientes nuevos que podéis absorber al mes</label><input type="number" name="invisalign_capacidad" placeholder="Ej: 8"></div>
+          <div class="field"><label>¿Hay épocas del año en las que este tratamiento se solicita más?</label><input type="text" name="invisalign_estacionalidad" placeholder="Ej: Antes del verano (mayo-junio) y septiembre-octubre"></div>
+        </div>
+
+        <div class="svc-detail" id="detail-ortodoncia_brackets">
+          <div class="svc-detail-title">Ortodoncia con brackets</div>
+          <div class="field-row">
+            <div class="field"><label>Precio mínimo (€)</label><input type="number" name="brackets_precio_min" placeholder="Ej: 1800"></div>
+            <div class="field"><label>Precio máximo (€)</label><input type="number" name="brackets_precio_max" placeholder="Ej: 3500"></div>
+          </div>
+          <div class="field"><label>Pacientes nuevos que podéis absorber al mes</label><input type="number" name="brackets_capacidad" placeholder="Ej: 6"></div>
+          <div class="field"><label>¿Hay épocas del año en las que se solicita más?</label><input type="text" name="brackets_estacionalidad" placeholder="Ej: Verano (familias que traen a los hijos) y septiembre"></div>
+        </div>
+
+        <div class="svc-detail" id="detail-implantes">
+          <div class="svc-detail-title">Implantes dentales</div>
+          <div class="field-row">
+            <div class="field"><label>Precio mínimo (€)</label><input type="number" name="implantes_precio_min" placeholder="Ej: 900"></div>
+            <div class="field"><label>Precio máximo (€)</label><input type="number" name="implantes_precio_max" placeholder="Ej: 2500"></div>
+          </div>
+          <div class="field"><label>Pacientes nuevos que podéis absorber al mes</label><input type="number" name="implantes_capacidad" placeholder="Ej: 10"></div>
+          <div class="field"><label>¿Hay épocas del año en las que se solicita más?</label><input type="text" name="implantes_estacionalidad" placeholder="Ej: Relativamente estable, leve repunte en otoño"></div>
+        </div>
+
+        <div class="svc-detail" id="detail-blanqueamiento">
+          <div class="svc-detail-title">Blanqueamiento dental</div>
+          <div class="field-row">
+            <div class="field"><label>Precio mínimo (€)</label><input type="number" name="blanqueamiento_precio_min" placeholder="Ej: 250"></div>
+            <div class="field"><label>Precio máximo (€)</label><input type="number" name="blanqueamiento_precio_max" placeholder="Ej: 600"></div>
+          </div>
+          <div class="field"><label>Pacientes nuevos que podéis absorber al mes</label><input type="number" name="blanqueamiento_capacidad" placeholder="Ej: 20"></div>
+          <div class="field"><label>¿Hay épocas del año en las que se solicita más?</label><input type="text" name="blanqueamiento_estacionalidad" placeholder="Ej: Antes del verano (mayo-junio) y Navidades (noviembre-diciembre)"></div>
+        </div>
+
+        <div class="svc-detail" id="detail-estetica">
+          <div class="svc-detail-title">Estética dental (carillas, composite)</div>
+          <div class="field-row">
+            <div class="field"><label>Precio mínimo (€)</label><input type="number" name="estetica_precio_min" placeholder="Ej: 300"></div>
+            <div class="field"><label>Precio máximo (€)</label><input type="number" name="estetica_precio_max" placeholder="Ej: 8000"></div>
+          </div>
+          <div class="field"><label>Pacientes nuevos que podéis absorber al mes</label><input type="number" name="estetica_capacidad" placeholder="Ej: 5"></div>
+          <div class="field"><label>¿Hay épocas del año en las que se solicita más?</label><input type="text" name="estetica_estacionalidad" placeholder="Ej: Antes del verano y antes de eventos importantes"></div>
+        </div>
+
+        <div class="svc-detail" id="detail-protesis">
+          <div class="svc-detail-title">Prótesis dental</div>
+          <div class="field-row">
+            <div class="field"><label>Precio mínimo (€)</label><input type="number" name="protesis_precio_min" placeholder="Ej: 500"></div>
+            <div class="field"><label>Precio máximo (€)</label><input type="number" name="protesis_precio_max" placeholder="Ej: 4000"></div>
+          </div>
+          <div class="field"><label>Pacientes nuevos que podéis absorber al mes</label><input type="number" name="protesis_capacidad" placeholder="Ej: 8"></div>
+          <div class="field"><label>¿Hay épocas del año en las que se solicita más?</label><input type="text" name="protesis_estacionalidad" placeholder="Ej: Otoño y principios de año"></div>
+        </div>
+
+        <div class="svc-detail" id="detail-periodoncia">
+          <div class="svc-detail-title">Periodoncia / encías</div>
+          <div class="field-row">
+            <div class="field"><label>Precio mínimo (€)</label><input type="number" name="periodoncia_precio_min" placeholder="Ej: 200"></div>
+            <div class="field"><label>Precio máximo (€)</label><input type="number" name="periodoncia_precio_max" placeholder="Ej: 1500"></div>
+          </div>
+          <div class="field"><label>Pacientes nuevos que podéis absorber al mes</label><input type="number" name="periodoncia_capacidad" placeholder="Ej: 12"></div>
+          <div class="field"><label>¿Hay épocas del año en las que se solicita más?</label><input type="text" name="periodoncia_estacionalidad" placeholder="Ej: Sin estacionalidad marcada"></div>
+        </div>
+
+        <div class="svc-detail" id="detail-odontopediatria">
+          <div class="svc-detail-title">Odontopediatría (niños)</div>
+          <div class="field-row">
+            <div class="field"><label>Precio mínimo (€)</label><input type="number" name="ninos_precio_min" placeholder="Ej: 40"></div>
+            <div class="field"><label>Precio máximo (€)</label><input type="number" name="ninos_precio_max" placeholder="Ej: 500"></div>
+          </div>
+          <div class="field"><label>Pacientes nuevos que podéis absorber al mes</label><input type="number" name="ninos_capacidad" placeholder="Ej: 15"></div>
+          <div class="field"><label>¿Hay épocas del año en las que se solicita más?</label><input type="text" name="ninos_estacionalidad" placeholder="Ej: Final de curso (mayo-junio) y septiembre al volver al cole"></div>
+        </div>
+
+        <div class="svc-detail" id="detail-otro">
+          <div class="svc-detail-title">Otro servicio</div>
+          <div class="field"><label>¿De qué servicio se trata?</label><input type="text" name="otro_nombre" placeholder="Nombre del servicio"></div>
+          <div class="field-row">
+            <div class="field"><label>Precio mínimo (€)</label><input type="number" name="otro_precio_min" placeholder="Ej: 200"></div>
+            <div class="field"><label>Precio máximo (€)</label><input type="number" name="otro_precio_max" placeholder="Ej: 1000"></div>
+          </div>
+          <div class="field"><label>Pacientes nuevos que podéis absorber al mes</label><input type="number" name="otro_capacidad" placeholder="Ej: 10"></div>
+          <div class="field"><label>¿Hay épocas del año en las que se solicita más?</label><input type="text" name="otro_estacionalidad" placeholder="Ej: Primavera y otoño"></div>
+        </div>
+
+      </div>
+
+      <hr class="divider">
+
+      <div class="field">
+        <label>¿Ofrecéis financiación o facilidades de pago?</label>
+        <div class="radios">
+          <label class="radio-item"><input type="radio" name="financiacion" value="si" onchange="toggleReveal('financiacion-detalle', true)"> <span>Sí, ofrecemos financiación</span></label>
+          <label class="radio-item"><input type="radio" name="financiacion" value="no" onchange="toggleReveal('financiacion-detalle', false)"> <span>No</span></label>
+        </div>
+        <div class="reveal" id="financiacion-detalle" style="margin-top:12px;">
+          <input type="text" name="financiacion_condiciones" placeholder="Ej: Hasta 24 meses sin intereses con Cofidis">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>De todos los servicios que habéis seleccionado, ¿cuáles son los más rentables para la clínica?</label>
+        <div class="hint">No tiene por qué ser el más caro. Pensad en el margen real, el tiempo de tratamiento y la facilidad de cierre.</div>
+        <textarea name="servicios_rentables" placeholder="Ej: Los implantes tienen el ticket más alto pero los cierres son más lentos. El blanqueamiento es muy rentable en proporción al tiempo invertido..."></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Pacientes nuevos captáis ahora sin publicidad (total/mes)</label>
+          <input type="number" name="pacientes_actuales" placeholder="Ej: 5">
+        </div>
+        <div class="field">
+          <label>Objetivo de pacientes nuevos al mes con publicidad</label>
+          <input type="number" name="pacientes_objetivo" placeholder="Ej: 20">
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 — PACIENTE IDEAL -->
+    <div class="section">
+      <div class="section-label"><span>2</span> Vuestro paciente</div>
+      <div class="section-title">¿A quién le hablamos?</div>
+      <div class="section-desc">Cuanto mejor entendemos a vuestro paciente ideal, más precisos son los anuncios y más barato sale cada lead.</div>
+
+      <div class="field">
+        <label>¿Quién es el paciente que más suele cerrar el tratamiento? Descríbelo. *</label>
+        <div class="hint">Edad, género, situación personal o profesional, qué le motiva a decidirse, qué le preocupa antes de hacerlo.</div>
+        <textarea name="paciente_ideal" required placeholder="Ej: Principalmente mujeres de 28-45 años, profesionales o madres con hijos mayores. Se deciden porque les afecta a su confianza. Suelen venir recomendadas por otra paciente..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>¿Qué es lo que más frena a un paciente antes de tomar la decisión?</label>
+        <div class="hint">Lo que preguntan siempre, sus miedos o dudas. Esto lo usamos directamente en el copy de los anuncios para adelantarnos a sus objeciones.</div>
+        <textarea name="objeciones" placeholder="Ej: El precio ('¿es muy caro?'), si se va a notar mucho, cuánto tiempo dura el tratamiento, si dolerá..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>¿Qué resultado o cambio busca el paciente con el tratamiento?</label>
+        <div class="hint">No el tratamiento en sí, sino lo que espera conseguir: más confianza, gustar en fotos, una boda que se acerca... Esto es el corazón de los anuncios.</div>
+        <textarea name="transformacion" placeholder="Ej: Quieren sonreír con confianza en fotos, sentirse bien en el trabajo, dejar de taparse la boca al reír..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>¿De dónde vienen vuestros pacientes actuales? (marca todos los que apliquen)</label>
+        <div class="checks">
+          <label class="check-item"><input type="checkbox" name="origen[]" value="boca_a_boca"> <span>Boca a boca / recomendaciones</span></label>
+          <label class="check-item"><input type="checkbox" name="origen[]" value="google_organico"> <span>Google (búsqueda natural, sin pagar)</span></label>
+          <label class="check-item"><input type="checkbox" name="origen[]" value="redes_sociales"> <span>Redes sociales (Instagram, Facebook...)</span></label>
+          <label class="check-item"><input type="checkbox" name="origen[]" value="publicidad_pagada"> <span>Publicidad pagada (Google Ads, Meta Ads...)</span></label>
+          <label class="check-item" id="origen-otros-check">
+            <input type="checkbox" name="origen[]" value="otros" onchange="toggleReveal('origen-otros', this.checked)">
+            <span>Otros</span>
+          </label>
+        </div>
+        <div class="reveal" id="origen-otros">
+          <input type="text" name="origen_otros_detalle" placeholder="¿De dónde concretamente?">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Habéis hecho publicidad antes? ¿Qué pasó?</label>
+        <textarea name="publicidad_anterior" placeholder="Si habéis probado Google Ads, Meta u otra cosa: qué resultados tuvisteis, cuánto gastasteis, por qué parasteis (si parasteis). Si fue una mala experiencia, explicad qué falló."></textarea>
+      </div>
+    </div>
+
+    <!-- 3 — DIFERENCIAL -->
+    <div class="section">
+      <div class="section-label"><span>3</span> Vuestro diferencial</div>
+      <div class="section-title">¿Por qué elegirnos a vosotros?</div>
+      <div class="section-desc">En cualquier ciudad hay decenas de clínicas dentales a poca distancia. Necesitamos saber qué hace que un paciente os elija a vosotros en vez de a la clínica de la esquina o la cadena de moda.</div>
+
+      <div class="field">
+        <label>¿Por qué elige un paciente vuestra clínica en vez de la competencia? *</label>
+        <div class="hint">Sed concretos. "Buena atención" no es diferencial — todo el mundo lo dice. Pensad en especialización, tecnología, equipo, casos resueltos, ubicación, precio, confianza...</div>
+        <textarea name="diferencial" required placeholder="Ej: Somos especialistas en Invisalign con más de 8 años de experiencia, tenemos tecnología de escáner 3D que pocas clínicas tienen en Valencia, y nuestro doctor formó a otros ortodoncistas..."></textarea>
+      </div>
+
+      <div class="field">
+        <label>¿Hay competidores concretos con los que os comparen o con los que competís directamente?</label>
+        <div class="hint">Nombres de otras clínicas, cadenas o marcas. Nos ayuda a entender el entorno competitivo y a posicionaros mejor.</div>
+        <input type="text" name="competidores" placeholder="Ej: Clínica X del centro, la cadena Vitaldent, Impress...">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Años que lleváis operando</label>
+          <input type="number" name="anos_operando" placeholder="Ej: 12">
+        </div>
+        <div class="field">
+          <label>Pacientes atendidos aprox.</label>
+          <input type="number" name="pacientes_totales" placeholder="Ej: 1500">
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Puntuación en Google (⭐)</label>
+          <input type="text" name="google_nota" placeholder="Ej: 4.9">
+        </div>
+        <div class="field">
+          <label>Número de reseñas en Google</label>
+          <input type="number" name="google_resenas" placeholder="Ej: 180">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Tenéis alguno de estos materiales disponibles? (marca los que tengáis)</label>
+        <div class="hint">Los usaremos para los anuncios de Meta. Si no tenéis, os pediremos que los generéis.</div>
+        <div class="checks">
+          <label class="check-item"><input type="checkbox" name="material[]" value="fotos_casos"> <span>Fotos de casos de éxito / antes y después</span></label>
+          <label class="check-item"><input type="checkbox" name="material[]" value="videos_testimonio"> <span>Vídeos de testimonios de pacientes</span></label>
+          <label class="check-item"><input type="checkbox" name="material[]" value="testimonios_escritos"> <span>Testimonios escritos de pacientes</span></label>
+          <label class="check-item"><input type="checkbox" name="material[]" value="fotos_clinica"> <span>Fotos profesionales de la clínica o el equipo</span></label>
+          <label class="check-item"><input type="checkbox" name="material[]" value="videos_clinica"> <span>Vídeos de la clínica o del proceso</span></label>
+          <label class="check-item">
+            <input type="checkbox" name="material[]" value="otros" onchange="toggleReveal('material-otros', this.checked)">
+            <span>Otros materiales</span>
+          </label>
+        </div>
+        <div class="reveal" id="material-otros">
+          <input type="text" name="material_otros_detalle" placeholder="¿Qué otros materiales tenéis?">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Tenéis alguna oferta de entrada que podamos usar como gancho en los anuncios?</label>
+        <div class="hint">Primera consulta gratis, descuento en el primer mes, financiación especial, regalo incluido... Si no tenéis, podemos proponerla juntos.</div>
+        <input type="text" name="oferta_entrada" placeholder="Ej: Primera valoración gratuita sin compromiso">
+      </div>
+    </div>
+
+    <!-- 4 — GESTIÓN DE LEADS -->
+    <div class="section">
+      <div class="section-label"><span>4</span> Gestión de leads</div>
+      <div class="section-title">¿Qué pasa cuando llega un contacto?</div>
+      <div class="section-desc">La gestión del lead es tan importante como el anuncio. Un lead que no se atiende bien en los primeros minutos es dinero perdido. Necesitamos entender cómo funciona esto en vuestra clínica.</div>
+
+      <div class="field">
+        <label>¿Quién atiende los leads que llegan (formulario, llamada o WhatsApp)? *</label>
+        <input type="text" name="responsable_leads" required placeholder="Ej: La recepcionista María, el propio doctor, una coordinadora de pacientes...">
+      </div>
+
+      <div class="field">
+        <label>¿En cuánto tiempo respondéis normalmente a un lead nuevo?</label>
+        <div class="hint">Si se tarda más de 5 minutos en responder, la probabilidad de contactar al lead cae un 80%. Es un dato que usamos para diseñar las automatizaciones.</div>
+        <select name="tiempo_respuesta">
+          <option value="">Selecciona</option>
+          <option value="menos5min">Menos de 5 minutos</option>
+          <option value="5a30min">Entre 5 y 30 minutos</option>
+          <option value="30mina2h">Entre 30 minutos y 2 horas</option>
+          <option value="mas2h">Más de 2 horas o al día siguiente</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>¿Tenéis WhatsApp Business activo con alguien mirándolo durante el día?</label>
+        <div class="radios">
+          <label class="radio-item"><input type="radio" name="whatsapp" value="si"> <span>Sí, está activo y lo miramos durante el horario de atención</span></label>
+          <label class="radio-item"><input type="radio" name="whatsapp" value="parcial"> <span>Sí, pero no siempre hay alguien mirándolo</span></label>
+          <label class="radio-item"><input type="radio" name="whatsapp" value="no"> <span>No tenemos WhatsApp Business</span></label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>Número de WhatsApp Business</label>
+          <input type="tel" name="whatsapp_numero" placeholder="600 000 000">
+        </div>
+        <div class="field">
+          <label>Horario de atención</label>
+          <input type="text" name="horario_atencion" placeholder="Ej: L-V 9:00-20:00, S 10:00-14:00">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Cómo agendáis las citas? (marca todos los que usáis)</label>
+        <div class="checks">
+          <label class="check-item"><input type="checkbox" name="sistema_citas[]" value="telefono"> <span>Por teléfono</span></label>
+          <label class="check-item"><input type="checkbox" name="sistema_citas[]" value="whatsapp"> <span>Por WhatsApp</span></label>
+          <label class="check-item">
+            <input type="checkbox" name="sistema_citas[]" value="online" onchange="toggleReveal('sistema-online-detalle', this.checked)">
+            <span>Sistema de reservas online — ¿cuál?</span>
+          </label>
+          <div class="reveal" id="sistema-online-detalle" style="margin-left:26px;">
+            <input type="text" name="sistema_citas_cual" placeholder="Ej: Doctoralia, Bookitit, Cliniccloud...">
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Aproximadamente qué porcentaje de los leads que contactáis acaban viniendo a la clínica?</label>
+        <div class="hint">Una estimación es suficiente. Nos ayuda a entender la efectividad actual de vuestro proceso comercial.</div>
+        <select name="tasa_conversion_leads">
+          <option value="">Selecciona</option>
+          <option value="menos20">Menos del 20%</option>
+          <option value="20a40">Entre 20% y 40%</option>
+          <option value="40a60">Entre 40% y 60%</option>
+          <option value="mas60">Más del 60%</option>
+          <option value="no_sabe">No lo sabemos</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>¿Hay algo más sobre cómo gestionáis los contactos que debamos saber?</label>
+        <div class="hint">Procesos internos, herramientas que usáis, cómo hacéis el seguimiento, qué pasa cuando un lead no responde...</div>
+        <textarea name="leads_notas" placeholder="Cualquier detalle sobre cómo gestionáis el proceso desde que llega un lead hasta que el paciente viene a la clínica."></textarea>
+      </div>
+    </div>
+
+    <!-- 5 — TÉCNICO -->
+    <div class="section">
+      <div class="section-label"><span>5</span> Plataformas</div>
+      <div class="section-title">¿Con qué contamos?</div>
+      <div class="section-desc">Necesitamos saber qué cuentas y accesos existen para configurar el tracking y las campañas correctamente desde el primer día.</div>
+
+      <div class="field">
+        <label>¿Tenéis cuenta de Google Ads?</label>
+        <div class="radios">
+          <label class="radio-item"><input type="radio" name="google_ads" value="si_activa"> <span>Sí, activa y con historial de campañas</span></label>
+          <label class="radio-item"><input type="radio" name="google_ads" value="si_sin_usar"> <span>Sí, pero nunca se ha usado o lleva mucho tiempo parada</span></label>
+          <label class="radio-item"><input type="radio" name="google_ads" value="no"> <span>No tenemos</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Tenéis Meta Business Manager y cuenta publicitaria (Facebook/Instagram)?</label>
+        <div class="radios">
+          <label class="radio-item"><input type="radio" name="meta_bm" value="si_completo"> <span>Sí, Business Manager + cuenta publicitaria + página vinculada</span></label>
+          <label class="radio-item"><input type="radio" name="meta_bm" value="parcial"> <span>Tenemos página de Facebook/Instagram pero no cuenta publicitaria</span></label>
+          <label class="radio-item"><input type="radio" name="meta_bm" value="no"> <span>No tenemos nada configurado</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Tenéis Google Business Profile (ficha de Google Maps) activa y verificada?</label>
+        <div class="radios">
+          <label class="radio-item"><input type="radio" name="google_business" value="si"> <span>Sí, activa y verificada</span></label>
+          <label class="radio-item"><input type="radio" name="google_business" value="sin_verificar"> <span>Sí, pero no está verificada</span></label>
+          <label class="radio-item"><input type="radio" name="google_business" value="no"> <span>No la tenemos</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>¿Quién gestiona vuestra web actualmente?</label>
+        <input type="text" name="gestor_web" placeholder="Ej: Nosotros mismos con WordPress, una agencia externa, un freelance...">
+      </div>
+    </div>
+
+    <!-- 6 — CIERRE -->
+    <div class="section">
+      <div class="section-label"><span>6</span> Para terminar</div>
+      <div class="section-title">Lo que no hemos preguntado</div>
+      <div class="section-desc">A veces la información más valiosa es la que no entra en ninguna pregunta estándar.</div>
+
+      <div class="field">
+        <label>¿Hay algo sobre vuestra clínica, vuestros pacientes o vuestra situación que creáis importante y no hayamos preguntado?</label>
+        <textarea name="notas_finales" placeholder="Cualquier detalle que creáis relevante: algo que os distingue, algo que no ha funcionado antes, un contexto del mercado local, algo que no queráis que aparezca en los anuncios..."></textarea>
+      </div>
+    </div>
+
+    <div class="submit-wrap">
+      <button type="submit" class="btn-submit">Enviar formulario</button>
+      <p class="submit-note">Nos pondremos en contacto en menos de 24 horas para dar el siguiente paso.</p>
+    </div>
+
+  </form>
+
+  <div class="success-msg" id="success-msg">
+    <div class="icon">
+      <img src="brand/logos/icono%20(sin%20fondo)%202.png" alt="Navigy" style="width:28px;height:28px;object-fit:contain;filter:invert(28%) sepia(85%) saturate(700%) hue-rotate(196deg) brightness(90%);">
+    </div>
+    <h2>Formulario recibido</h2>
+    <p>Hemos recibido toda la información. Nos pondremos en contacto contigo en menos de 24 horas.</p>
+  </div>
+
+  <div class="footer">
+    <img src="brand/logos/negro%20sin%20fondo%202.png" alt="Navigy" style="height:16px;width:auto;opacity:.45;display:inline-block;vertical-align:middle;margin-right:6px;">
+    <span>Captación de clientes para negocios</span>
+  </div>
+
+</div>
+
+<script>
+  /* ── Servicios dinámicos ── */
+  function toggleService(id) {
+    const cb = document.getElementById('svc-' + id);
+    const detail = document.getElementById('detail-' + id);
+    if (!detail) return;
+    detail.classList.toggle('active', cb.checked);
+  }
+
+  /* ── Reveal genérico ── */
+  function toggleReveal(id, show) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', show);
+  }
+
+  /* ── Financiación reveal on load ── */
+  document.querySelectorAll('input[name="financiacion"]').forEach(r => {
+    r.addEventListener('change', () => toggleReveal('financiacion-detalle', r.value === 'si'));
+  });
+
+  /* ── Submit ── */
+  const form = document.getElementById('onboarding-form');
+  const success = document.getElementById('success-msg');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('.btn-submit');
+    btn.textContent = 'Enviando...';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        success.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        btn.textContent = 'Error al enviar — inténtalo de nuevo';
+        btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Error al enviar — inténtalo de nuevo';
+      btn.disabled = false;
+    }
+  });
+</script>
+
+</body>
+</html>
+
