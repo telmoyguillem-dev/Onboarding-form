@@ -481,6 +481,17 @@
       </div>
 
       <div class="field">
+        <label>¿El doctor u otro miembro del equipo estaría dispuesto a aparecer en cámara para los anuncios?</label>
+        <div class="hint">Los anuncios con alguien del equipo hablando directamente a cámara son los que mejor convierten. No hace falta un guion perfecto — cuanto más natural y cercano, mejor.</div>
+        <div class="radios">
+          <label class="radio-item"><input type="radio" name="camara" value="si_doctor"> <span>Sí, el doctor/a estaría dispuesto/a</span></label>
+          <label class="radio-item"><input type="radio" name="camara" value="si_equipo"> <span>Sí, alguien del equipo (no el doctor/a)</span></label>
+          <label class="radio-item"><input type="radio" name="camara" value="prefiere_pacientes"> <span>Preferiríamos usar testimonios de pacientes</span></label>
+          <label class="radio-item"><input type="radio" name="camara" value="no"> <span>Preferimos no aparecer en cámara</span></label>
+        </div>
+      </div>
+
+      <div class="field">
         <label>¿Tenéis alguna oferta de entrada que podamos usar como gancho en los anuncios?</label>
         <div class="hint">Primera consulta gratis, descuento en el primer mes, financiación especial, regalo incluido... Si no tenéis, podemos proponerla juntos.</div>
         <input type="text" name="oferta_entrada" placeholder="Ej: Primera valoración gratuita sin compromiso">
@@ -508,6 +519,12 @@
           <option value="30mina2h">Entre 30 minutos y 2 horas</option>
           <option value="mas2h">Más de 2 horas o al día siguiente</option>
         </select>
+      </div>
+
+      <div class="field">
+        <label>¿Tenéis algún protocolo para hacer seguimiento a leads que no responden al primer contacto?</label>
+        <div class="hint">Qué hacéis cuando un lead no contesta la primera llamada o mensaje: ¿reintentáis? ¿cuántas veces? ¿en qué plazos? Si no tenéis nada definido, decidlo también — es información igual de útil.</div>
+        <textarea name="protocolo_seguimiento" placeholder="Ej: Si no contestan, volvemos a llamar al día siguiente y mandamos un WhatsApp. Si al tercer intento no responden, los dejamos en pausa..."></textarea>
       </div>
 
       <div class="field">
@@ -559,6 +576,12 @@
       </div>
 
       <div class="field">
+        <label>Cuando un paciente viene a la clínica, ¿seguís algún proceso para presentar el presupuesto y cerrar el tratamiento?</label>
+        <div class="hint">Por ejemplo: si hay alguien asignado a explicar los presupuestos, cómo usáis la financiación como apoyo, qué pasa cuando el paciente dice "me lo pienso"... Si no tenéis nada definido, decidlo — es útil saberlo.</div>
+        <textarea name="proceso_venta" placeholder="Ej: El doctor hace el diagnóstico y la coordinadora presenta el presupuesto. Si el paciente no decide en la visita, llamamos a los 2-3 días. Si pone el precio como objeción, ofrecemos financiación..."></textarea>
+      </div>
+
+      <div class="field">
         <label>¿Hay algo más sobre cómo gestionáis los contactos que debamos saber?</label>
         <div class="hint">Procesos internos, herramientas que usáis, cómo hacéis el seguimiento, qué pasa cuando un lead no responde...</div>
         <textarea name="leads_notas" placeholder="Cualquier detalle sobre cómo gestionáis el proceso desde que llega un lead hasta que el paciente viene a la clínica."></textarea>
@@ -601,6 +624,16 @@
       <div class="field">
         <label>¿Quién gestiona vuestra web actualmente?</label>
         <input type="text" name="gestor_web" placeholder="Ej: Nosotros mismos con WordPress, una agencia externa, un freelance...">
+      </div>
+
+      <div class="field">
+        <label>¿Tenéis dominio web propio y acceso para instalar scripts o modificar la web?</label>
+        <div class="hint">Lo necesitamos para instalar el píxel de Meta y configurar el tracking desde el primer día. Si lo gestiona alguien externo, necesitaremos coordinar con ellos.</div>
+        <div class="radios">
+          <label class="radio-item"><input type="radio" name="dominio" value="si_acceso"> <span>Sí, tenemos dominio propio y acceso total</span></label>
+          <label class="radio-item"><input type="radio" name="dominio" value="si_externo"> <span>Sí, pero lo gestiona alguien externo (agencia o freelance)</span></label>
+          <label class="radio-item"><input type="radio" name="dominio" value="no"> <span>No tenemos web propia</span></label>
+        </div>
       </div>
     </div>
 
